@@ -9,15 +9,18 @@
     maxJellyfish: 3,
     // Rendering density: number of points per jellyfish each frame
     baseSamples: 2500,
-    // Trail opacity for the fading background (0-255)
-    trailAlpha: 28,
-    // Global stroke base color (blue-ish)
-    baseStroke: { r: 135, g: 206, b: 235, a: 200},
+    // Page backdrop: pure black, jellyfish drawn in pink
+    pageBg: { r: 0, g: 0, b: 0 },
+    // Jellyfish stroke palette: pink shades
+    palette: [
+      { r: 255, g: 143, b: 196, a: 190 },
+      { r: 244, g: 114, b: 182, a: 160 },
+      { r: 255, g: 182, b: 222, a: 130 },
+    ],
   };
 
   let jellyfishes = [];
   let canvas;
-  let bgImg;
 
   class Jellyfish {
     constructor(p, options) {
@@ -30,8 +33,7 @@
       // scale controls apparent size
       this.scale = options.scale ?? p.random(1.1, 1.8);
       this.samples = Math.floor((options.samples ?? CONFIG.baseSamples) * this.scale);
-      this.stroke = options.stroke ?? { ...CONFIG.baseStroke };
-      // randomized drift velocity (direction varies per jellyfish)
+      this.stroke = options.stroke ?? { ...CONFIG.palette[0] };
       const speed = p.random(0.55, 1.2) * this.scale;
       const dir = p5.Vector.fromAngle(p.random(0, Math.PI * 2), speed);
       this.velocity = dir;
@@ -40,11 +42,6 @@
       this.wobbleFreq = p.random(0.002, 0.006);
       // individual time increment
       this.dt = p.PI / p.random(8, 14);
-      // no color variance to keep pure white
-      const shift = 0;
-      this.stroke.r = p.constrain(this.stroke.r + shift, 0, 255);
-      this.stroke.g = p.constrain(this.stroke.g + shift * 0.5, 0, 255);
-      this.stroke.b = p.constrain(this.stroke.b + shift, 0, 255);
       // bounds padding for wrap
       this.boundsPad = 120;
     }
@@ -104,9 +101,20 @@
         cy: p.random(p.height * 0.2, p.height * 0.8),
         scale: p.random(1.1, 1.8),
         samples: CONFIG.baseSamples * p.constrain(p.width * p.height / (1280 * 720), 0.6, 1.6),
+        stroke: { ...CONFIG.palette[i % CONFIG.palette.length] },
       });
       jellyfishes.push(jf);
     }
+  }
+
+  // Pure black backdrop, redrawn every frame
+  function drawGrid(p) {
+    const bg = CONFIG.pageBg;
+    p.push();
+    p.noStroke();
+    p.fill(bg.r, bg.g, bg.b);
+    p.rect(0, 0, p.width, p.height);
+    p.pop();
   }
 
   function sketch(p) {
@@ -114,21 +122,13 @@
       const cnv = p.createCanvas(p.windowWidth, p.windowHeight);
       canvas = cnv;
       cnv.addClass('bg-canvas');
-      bgImg = p.loadImage('./assets/media/background/bg.jpg');
-      p.background(bgImg);
+      drawGrid(p);
       p.noFill();
-      p.stroke(CONFIG.baseStroke.r, CONFIG.baseStroke.g, CONFIG.baseStroke.b, CONFIG.baseStroke.a);
-      p.strokeWeight(1.2);
       initSwarm(p);
     };
 
     p.draw = function () {
-      // draw background image every frame
-      if (bgImg) p.image(bgImg, 0, 0, p.width, p.height);
-      // semi-transparent black overlay for readability
-      p.fill(0, 0, 0, 100);
-      p.noStroke();
-      p.rect(0, 0, p.width, p.height);
+      drawGrid(p);
 
       // update and render all jellyfish
       for (let i = 0; i < jellyfishes.length; i++) {

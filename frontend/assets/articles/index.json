@@ -1,13 +1,5 @@
 [  
   {
-    "id": "p1",
-    "title": "医学问答强化学习：基于 veRL 框架的 GRPO 算法全参数微调",
-    "category": "projects",
-    "path": "./assets/articles/p1.md",
-    "excerpt": "a800单卡|全参数微调|医学问答强化学习|veRL框架|GRPO算法",
-    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/p1_2.png"
-  },
-  {
     "id": "c1",
     "title": "2025阿里qwen3-coder挑战赛作品：ADHD任务规划工具",
     "category": "contests",
@@ -38,22 +30,6 @@
     "path": "./assets/articles/i1.md",
     "excerpt": "实现多向量混合搜索，解决历史对话上下文过长问题",
     "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/Pasted image 20260331221449.png"
-  },
-  {
-    "id": "o1",
-    "title": "操作系统中的I/O管理机制分析",
-    "category": "other",
-    "path": "./assets/articles/o1.md",
-    "excerpt": "深入探讨操作系统如何高效管理输入输出操作。",
-    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/os_cover.jpg"
-  },
-  {
-    "id": "o2",
-    "title": "操作系统中的的虚拟内存管理1",
-    "category": "other",
-    "path": "./assets/articles/o2.md",
-    "excerpt": "深入探讨操作系统如何高效管理虚拟内存。",
-    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/os_cover.jpg"
   }
 ]
 

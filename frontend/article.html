@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>阅读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#5a3247;
+    --ink-soft:#8a5a72;
+    --pink:#d1478f;
+    --pink-deep:#a02669;
+    --pink-title:#7a1f3d;
+    --pink-line:#f3b9d6;
+    --pink-soft:#ffe9f4;
+    --font-pixel:"DotGothic16","Courier New",monospace;
+    --font-serif-zh:"Noto Serif SC","Songti SC",serif;
+  }
+  html,body{margin:0;background:#fdeef6;color:var(--ink);
+    font-family:"PingFang SC","Microsoft Yahei",sans-serif;}
+  .reader{
+    max-width:860px;
+    margin:0 auto;
+    padding:40px 28px 120px;
+    box-sizing:border-box;
+  }
+  .topbar{
+    display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;
+    padding-bottom:16px;margin-bottom:30px;
+    border-bottom:1px solid var(--pink-line);
+  }
+  .back-link{
+    font-family:var(--font-pixel);font-size:14px;color:var(--pink-deep);
+    text-decoration:none;
+  }
+  .back-link:hover{text-decoration:underline;}
+  .topbar .path{font-family:var(--font-pixel);font-size:12px;color:#b06a8d;}
+  .doc-title{
+    font-family:var(--font-serif-zh);
+    font-weight:600;font-size:32px;line-height:1.4;letter-spacing:2px;
+    color:var(--pink-title);margin:0 0 34px;
+  }
+  .status{color:var(--ink-soft);font-family:var(--font-pixel);font-size:14px;}
+
+  /* ============ 正文 ============ */
+  .preview{font-size:15.5px;line-height:1.95;color:var(--ink);}
+  .preview h1,.preview h2,.preview h3,.preview h4{
+    font-family:var(--font-serif-zh);color:var(--pink-title);letter-spacing:1px;
+  }
+  .preview h1{font-size:27px;border-bottom:1px dashed var(--pink-line);padding-bottom:8px;margin:1.6em 0 .8em;}
+  .preview h2{font-size:23px;margin:1.5em 0 .7em;}
+  .preview h3{font-size:19px;margin:1.4em 0 .6em;}
+  .preview h4{font-size:16px;margin:1.3em 0 .5em;}
+  .preview p{margin:0 0 1.1em;}
+  .preview ul,.preview ol{padding-left:1.5em;margin:0 0 1.1em;}
+  .preview li{margin:.3em 0;}
+  .preview a{color:var(--pink);text-decoration:underline;}
+  .preview strong{color:var(--pink-deep);}
+  .preview hr{border:none;border-top:1px solid var(--pink-line);margin:2em 0;}
+  .preview code{
+    background:#ffdceb;color:var(--pink-deep);
+    padding:2px 6px;border-radius:4px;font-size:13px;
+    font-family:"JetBrains Mono","Fira Code","Cascadia Code","Consolas",monospace;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .preview pre{
+    background:#2b1730;
+    border:1px solid #e593c2;
+    padding:16px 20px;border-radius:0;
+    max-width:100%;max-height:70vh;overflow:auto;
+    white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;
+    line-height:1.7;margin:0 0 1.2em;
+  }
+  .preview pre code{background:transparent;color:#ffdff0;padding:0;font-size:13px;}
+  .preview .katex{font-size:1.12em;}
+  .preview .katex-display{margin:1em 0;overflow-x:auto;overflow-y:hidden;}
+  .preview table{width:100%;border-collapse:collapse;margin:1em 0;font-size:14px;}
+  .preview th{
+    background:#f8b8d8;color:var(--pink-title);font-weight:600;
+    padding:8px 12px;text-align:left;border:1px solid #eeb7d4;
+  }
+  .preview td{
+    padding:7px 12px;border:1px solid var(--pink-line);
+    background:#fff6fa;color:var(--ink);
+  }
+  .preview tr:hover td{background:#ffe3f0;}
+  .preview img{display:block;max-width:100%;height:auto;margin:10px 0 14px;}
+  .preview blockquote{
+    margin:1em 0;padding:10px 18px;
+    border-left:4px solid #ee6fb0;
+    background:var(--pink-soft);color:var(--ink-soft);
+  }
+
+  /* highlight.js 覆写：深梅子色代码块 + 粉色系语法色 */
+  .hljs{display:block;overflow-x:auto;padding:0;color:#ffdff0;background:transparent;
+    font-size:13px;line-height:1.7;
+    font-family:"JetBrains Mono","Fira Code","Cascadia Code","Consolas",monospace;}
+  .hljs-comment,.hljs-quote{color:#b48ead;font-style:italic;}
+  .hljs-keyword,.hljs-selector-tag,.hljs-meta-keyword,.hljs-doctag,.hljs-section{color:#ff79c6;}
+  .hljs-attribute,.hljs-name,.hljs-regexp,.hljs-link,.hljs-type,.hljs-selector-id,.hljs-selector-class,.hljs-number{color:#bd93f9;}
+  .hljs-string,.hljs-meta,.hljs-built_in,.hljs-builtin-name,.hljs-literal,.hljs-params,.hljs-deletion{color:#50fa7b;}
+  .hljs-title,.hljs-function{color:#f1fa8c;}
+  .hljs-symbol,.hljs-bullet,.hljs-addition{color:#f1fa8c;}
+  .hljs-meta-string{color:#8be9fd;}
+  .hljs-emphasis{font-style:italic;}
+  .hljs-strong{font-weight:bold;}
+
+  @media (max-width:720px){
+    .reader{padding:24px 16px 90px;}
+    .doc-title{font-size:25px;}
+  }
+</style>
+</head>
+<body>
+<div class="reader">
+  <div class="topbar">
+    <a class="back-link" id="backLink" href="./index.html">&larr; Back</a>
+    <span class="path" id="docPath"></span>
+  </div>
+  <h1 class="doc-title" id="docTitle"></h1>
+  <article class="preview" id="preview"><div class="status">正在载入...</div></article>
+</div>
+
+<script>
+const mdIndexUrl = './assets/articles/index.json';
+const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/articles';
+const GITHUB_IMAGE_BASE = 'https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images';
+
+const preview = document.getElementById('preview');
+const docTitle = document.getElementById('docTitle');
+const docPath = document.getElementById('docPath');
+const backLink = document.getElementById('backLink');
+
+function escapeHtml(str){
+  if(!str) return '';
+  return String(str).replace(/[&<>"']/g, s=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+}
+
+/* marked + highlight.js 配置（等 CDN 就绪后再装） */
+let markedReady = false;
+function ensureMarkedSetup(){
+  if(markedReady || !window.marked) return;
+  const renderer = new marked.Renderer();
+  const originalCode = renderer.code;
+  // 兼容 marked 新旧两版签名：旧版 (code, infoString, escaped)，新版 (token)
+  renderer.code = function(codeOrToken, infoString, escaped){
+    const isToken = typeof codeOrToken === 'object' && codeOrToken !== null;
+    const code = isToken ? codeOrToken.text : codeOrToken;
+    const lang = String(isToken ? (codeOrToken.lang || '') : (infoString || '')).split(/\s+/)[0];
+    if(window.hljs){
+      if(lang && hljs.getLanguage(lang)){
+        try{
+          const highlighted = hljs.highlight(code, { language: lang }).value;
+          return `<pre><code class="hljs ${lang}">${highlighted}</code></pre>`;
+        }catch(e){ console.warn('Highlight.js error:', e); }
+      }
+      return `<pre><code class="hljs">${escapeHtml(code)}</code></pre>`;
+    }
+    return originalCode.call(this, codeOrToken, infoString, escaped);
+  };
+  marked.use({ renderer: renderer, gfm: true, breaks: false });
+  markedReady = true;
+}
+
+(async function init(){
+  const id = new URLSearchParams(window.location.search).get('article');
+  if(!id){
+    preview.innerHTML = `<div class="status">未指定文章。</div>`;
+    return;
+  }
+  let item = null;
+  try{
+    const r = await fetch(mdIndexUrl, { cache:'no-cache' });
+    if(r.ok){
+      const arr = await r.json();
+      item = (Array.isArray(arr) ? arr : []).find(it => it && it.id === id);
+    }
+  }catch(e){ console.warn('目录加载失败：', e); }
+  if(!item || !item.path){
+    docTitle.textContent = '未找到该文章';
+    preview.innerHTML = `<div class="status">索引中不存在 id = ${escapeHtml(id)} 的文章。</div>`;
+    return;
+  }
+
+  docTitle.textContent = item.title || item.id;
+  document.title = item.title || item.id;
+  const filename = item.path.replace('./assets/articles/', '');
+  docPath.textContent = `~/articles/${filename}`;
+  if(item.category){
+    backLink.href = `./index.html?cat=${encodeURIComponent(item.category)}`;
+  }
+
+  try{
+    const r = await fetch(`${GITHUB_RAW_BASE}/${filename}`, { cache:'no-cache' });
+    if(!r.ok) throw new Error('无法读取文档');
+    const md = await r.text();
+    ensureMarkedSetup();
+    const html = window.marked ? window.marked.parse(md) : md;
+    const processedHtml = html.replace(
+      /\.\/assets\/media\/images\/([^"'\)]+)/g,
+      `${GITHUB_IMAGE_BASE}/$1`
+    );
+    preview.innerHTML = processedHtml;
+
+    if(window.hljs){
+      preview.querySelectorAll('pre code').forEach(block => {
+        if(!block.classList.contains('hljs')) hljs.highlightElement(block);
+      });
+    }
+    if(window.renderMathInElement){
+      renderMathInElement(preview, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false },
+        ],
+        throwOnError: false,
+      });
+    }
+  }catch(err){
+    preview.innerHTML = `<div class="status">文档加载失败</div>`;
+  }
+})();
+</script>
+<!-- Markdown 渲染（marked） -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+<!-- Syntax highlighting (highlight.js) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js" defer></script>
+<!-- KaTeX for LaTeX math rendering -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</body>
+</html>

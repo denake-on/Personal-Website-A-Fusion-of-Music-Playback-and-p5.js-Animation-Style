@@ -4,772 +4,390 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>是我把你蠢哭了吗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#000;
-    --accent:#2f5aa0;
-    --nav-pill:#8aa0e6;
-    --card-dark:#0f3b70;    /* 更深的外框蓝 */
-    --card-inner:#9fb0f1;   /* 浅蓝，作为封面占位 */
-    --text:#fff;
-    font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft Yahei", sans-serif;
+    --page-bg:#000;
+    --ink:#e8e8e8;
+    --ink-soft:#a8a8a8;
+    --font-pixel:"DotGothic16","Courier New",monospace;
+    --font-serif-zh:"Noto Serif SC","Songti SC",serif;
+    --font-serif-en:"Cormorant Garamond",Georgia,serif;
   }
-  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);}
-  /* 背景画布固定在底层，避免阻挡交互 */
-  .bg-canvas{
-    position:fixed;
-    inset:0;
-    z-index:0;
-    pointer-events:none;
-  }
-  .container{
-    display:flex;
-    gap:40px;
-    padding:30px;
-    box-sizing:border-box;
+  html,body{margin:0;background:var(--page-bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft Yahei",sans-serif;}
+  /* 背景画布固定在底层（水母） */
+  .bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+  .pixel{font-family:var(--font-pixel);letter-spacing:1px;}
+
+  /* ============ 第一屏：横屏头像背景 + 座右铭 ============ */
+  .screen-hero{
+    position:relative;z-index:1;
     min-height:100vh;
-    position:relative;
-    z-index:1; /* 内容在画布之上 */
-  }
-
-  /* 左侧区域（放大并往右偏移） */
-  .left{
-    width:480px;               /* 放大 */
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:18px;
-    margin-right:120px;        /* 向右移动：调整这个值即可改变偏移量 */
-  }
-  .lyric{
-    text-align:center;
-    line-height:1.4;
-    font-size:18px;
-    color:#dfe6ff;
-  }
-  .lyric .jp{font-size:20px; font-weight:700; margin-bottom:6px;}
-  .lyric .cn{font-size:16px; color:#cbd3ff;}
-
-  /* 唱片区域 */
-  .record-wrap{
-    width:360px;
-    height:360px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-  }
-  #record{
-    width:320px;
-    height:320px;
-    border-radius:50%;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.7), inset 0 -8px 30px rgba(0,0,0,0.35);
-    background-image: url('https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/rolling.png');
-    background-size: cover;
-    background-position: center;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:default;
-    transition:transform .2s;
-    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    padding:48px 24px;box-sizing:border-box;
     overflow:hidden;
   }
-  #record::after{
-    content:"";
-    position:absolute;
-    left:-25%;
-    top:-60%;
-    width:150%;
-    height:70%;
-    transform:rotate(-22deg);
-    background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04), transparent);
-    pointer-events:none;
-    mix-blend-mode:screen;
+  .screen-hero::before{
+    content:"";position:absolute;inset:0;
+    background:url('./assets/media/background/头像.jpg') center 30%/cover no-repeat;
+    opacity:0.32;
   }
-  #label{
-    width:80px;height:80px;border-radius:50%;
-    background: linear-gradient(180deg,#f7f7fb,#d6d8ee);
-    display:flex;align-items:center;justify-content:center;
-    font-size:12px;color:#222;font-weight:700;
-    box-shadow: inset 0 -4px 10px rgba(0,0,0,0.12);
+  .screen-hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%);
   }
-  @keyframes spin { from{ transform: rotate(0deg);} to{ transform: rotate(360deg);} }
-  .spin { animation: spin 10s linear infinite; } /* 10s 一圈 */
+  .motto{
+    position:relative;z-index:2;
+    display:flex;justify-content:space-between;align-items:center;
+    gap:48px;
+    width:100%;max-width:1400px;
+    padding:0 4vw;box-sizing:border-box;
+  }
+  .motto .col{flex:1;min-width:0;}
+  .motto .en-col{text-align:left;}
+  .motto .zh-col{text-align:right;}
+  .motto .en{
+    font-family:var(--font-serif-en);
+    font-style:italic;font-weight:500;
+    font-size:28px;line-height:1.5;color:#fff;
+    text-shadow:0 2px 12px rgba(0,0,0,0.8);
+  }
+  .motto .zh{
+    font-family:var(--font-serif-zh);
+    font-weight:300;
+    font-size:24px;line-height:2.0;letter-spacing:7px;color:#fff;
+    text-shadow:0 2px 12px rgba(0,0,0,0.8);
+  }
+  .scroll-hint{
+    position:absolute;z-index:2;bottom:18px;left:0;right:0;
+    text-align:center;color:rgba(255,255,255,0.8);
+    font-family:var(--font-pixel);font-size:13px;
+    cursor:pointer;animation:hint-bob 1.6s ease-in-out infinite;
+  }
+  @keyframes hint-bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
 
-  /* 个人描述（已按你提供内容修整格式）*/
-  .profile{
-    width:100%;
-    text-align:center;
-    color:#e6e9ff;
-    font-size:13px;
-    line-height:1.6;
-  }
-  .profile h3{ margin:8px 0 6px; font-size:18px; }
-  .profile p{ margin:6px 0; opacity:0.95; font-size:13px; color:#cbd3ff; }
-
-  /* 右侧区域 */
-  .right{
-    flex:1;
+  /* ============ 第二屏：圆头像 + 联系方式 / 英文介绍 ============ */
+  .screen-intro{
+    position:relative;z-index:1;
+    min-height:100vh;
     display:flex;
-    flex-direction:column;
-    min-width:0;
+    gap:72px;
+    padding:96px 8vw 120px;
+    box-sizing:border-box;
+    align-items:flex-start;
   }
-  .nav{
-    display:flex;
+  .intro-left{
+    flex:none;
+    width:220px;
+    display:flex;flex-direction:column;align-items:flex-start;
     gap:18px;
-    align-items:center;
-    margin-bottom:20px;
   }
-  .nav .pill{
-    padding:10px 18px;
-    border-radius:20px;
-    background:var(--accent);
-    color:#eaf0ff;
-    cursor:pointer;
-    user-select:none;
-    font-weight:600;
+  .avatar-circle{
+    width:170px;height:170px;
+    border-radius:50%;
+    object-fit:cover;
+    filter:saturate(0.85) contrast(1.05);
   }
-  .nav .pill.active{
-    background:var(--nav-pill);
-    color:#12203a;
-    box-shadow:0 4px 12px rgba(0,0,0,0.4);
+  .cat-caption{
+    font-size:13px;color:#fff;margin-top:-8px;
+  }
+  .contact{
+    display:flex;flex-direction:column;gap:10px;
+    margin-top:6px;
+  }
+  .contact .pixel{
+    font-size:13px;color:#fff;word-break:break-all;
+  }
+  .contact .email{
+    font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;
+    font-size:14.5px;letter-spacing:0.4px;color:#fff;
+    word-break:break-all;
+  }
+  .contact a.pixel{
+    font-size:13px;color:#fff;text-decoration:none;
+    border-bottom:1px solid rgba(255,255,255,0.5);
+    padding-bottom:2px;
+    width:fit-content;
+  }
+  .contact a.pixel:hover{border-bottom-color:#fff;background:#222;}
+
+  .intro-en{
+    flex:1;min-width:0;
+    max-width:760px;
+    font-family:var(--font-serif-en);
+    font-size:19px;line-height:1.95;color:var(--ink);
+  }
+  .intro-en p{margin:0 0 1.25em;}
+  .intro-en strong{color:#fff;}
+  .intro-en .zh-line{
+    font-family:var(--font-serif-zh);
+    font-weight:300;font-size:20px;letter-spacing:4px;
+    color:#fff;margin-top:2.2em;
+  }
+  .intro-en .status{
+    font-family:var(--font-pixel);font-size:13px;color:var(--ink-soft);
   }
 
-  .content-grid{
-    display:flex;
-    flex-direction:column;
-    gap:24px;
+  /* ============ 第三屏：CV ============ */
+  .screen-cv{
+    position:relative;z-index:1;
+    padding:20px 8vw 56px;
+    box-sizing:border-box;
+  }
+  .cv-wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:60px;}
+  .cv-title{
+    font-family:var(--font-pixel);font-weight:normal;
+    font-size:16px;letter-spacing:4px;color:#fff;
+    margin:0 0 24px;padding-bottom:10px;
+    border-bottom:1px solid rgba(255,255,255,0.35);
+  }
+  .cv-entry{margin-bottom:20px;}
+  .cv-line{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;}
+  .org{font-family:var(--font-serif-en);font-size:18px;color:#fff;}
+  .when{font-size:12px;color:var(--ink-soft);flex:none;}
+  .role{font-family:var(--font-serif-en);font-size:16px;color:var(--ink);margin-top:3px;}
+  .pub{font-family:var(--font-serif-en);font-size:16.5px;line-height:1.75;color:var(--ink);}
+  .pub .tag{font-size:13px;color:#fff;margin-right:6px;}
+  .pub a{color:#fff;}
+  .pub .note{color:var(--ink-soft);}
+  .sub{
+    margin:8px 0 0;padding-left:1.3em;
+    color:var(--ink-soft);
+    font-family:var(--font-serif-en);font-size:15.5px;line-height:1.7;
   }
 
-  .list-view{
+  /* ============ 第四屏：BLOG ============ */
+  .screen-blog{
+    position:relative;z-index:1;
+    padding:0 8vw 180px;
+    box-sizing:border-box;
+  }
+  .blog-wrap{max-width:920px;margin:0 auto;}
+  .blog-tabs{
+    display:flex;gap:16px;flex-wrap:wrap;
+    margin:0 0 10px;
+    font-family:var(--font-pixel);font-size:13px;color:#fff;
+  }
+  .blog-tabs .btab{cursor:pointer;user-select:none;padding:4px 10px;}
+  .blog-tabs .btab:hover{background:#222;}
+  .blog-tabs .btab.active{background:#fff;color:#000;}
+  .blog-item{
+    display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+    padding:20px 10px;text-decoration:none;
+    border-bottom:1px solid rgba(255,255,255,0.18);
+  }
+  .blog-item:hover{background:#141414;}
+  .blog-item .bmain{min-width:0;}
+  .blog-item .btitle{
     display:block;
+    font-family:var(--font-serif-zh);font-weight:400;
+    font-size:18px;color:#fff;line-height:1.5;
   }
-
-  .preview-view{
-    display:none;
-    background: rgba(15, 30, 70, 0.7);
-    border: 1px solid rgba(154, 184, 248, 0.25);
-    border-radius:12px;
-    padding:20px 24px;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.5);
-    color:#f5f8ff;
-  }
-  .preview-view.active{ display:block; }
-  .preview-view header{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin-bottom:16px;
-  }
-
-  .back-btn{
-    background:rgba(138,160,230,0.22);
-    color:#d9e6ff;
-    border:1px solid rgba(154, 184, 248, 0.35);
-    padding:6px 16px;
-    border-radius:16px;
-    font-size:13px;
-    cursor:pointer;
-    transition:all .18s;
-  }
-  .back-btn:hover{
-    background:rgba(138,160,230,0.35);
-  }
-
-  .preview{
-    max-height:calc(100vh - 240px);
-    overflow:auto;
-  }
-  .preview h1{ color:#FFD700; }
-  .preview h2{ color:#FFCC00; }
-  .preview h3{ color:#FFA500; }
-  .preview h4{ color:#EDC9AF; }
-  .preview p, .preview li{
-    color:#f5f8ff;
-    line-height:1.85;
-  }
-  .preview p{ margin:0 0 1.1em; }
-  .preview ul, .preview ol{ padding-left:1.4em; margin:0 0 1.1em; }
-  .preview strong{ color:#ff6b6b; }
-  .preview code{
-    background: rgba(30, 40, 70, 0.7);
-    color:#e8f0ff;
-    padding:2px 6px;
-    border-radius:4px;
-    font-size:13px;
-    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
-  }
-  .preview pre{
-    background: #000;
-    border: 1px solid rgba(100, 130, 200, 0.2);
-    padding:16px 20px;
-    border-radius:10px;
-    max-width:100%;
-    max-height:60vh;
-    overflow:auto;
-    white-space:pre-wrap;
-    word-wrap:break-word;
-    overflow-wrap:anywhere;
-    line-height:1.7;
-  }
-  .preview pre code{
-    background:transparent;
-    color:#e8f0ff;
-    padding:0;
-    font-size:13px;
-    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
-    letter-spacing:0;
-    line-height:1.7;
-  }
-  /* LaTeX 公式样式 */
-  .preview .katex { font-size: 1.15em; }
-  .preview .katex-display { margin: 1em 0; overflow-x: auto; overflow-y: hidden; }
-
-  /* 表格样式 */
-  .preview table{
-    width:100%;
-    border-collapse:collapse;
-    margin:1em 0;
-    font-size:14px;
-    color:#f0f4ff;
-  }
-  .preview th{
-    background:rgba(47,90,160,0.5);
-    color:#eaf0ff;
-    font-weight:600;
-    padding:10px 14px;
-    text-align:left;
-    border:1px solid rgba(100,130,200,0.3);
-  }
-  .preview td{
-    padding:8px 14px;
-    border:1px solid rgba(100,130,200,0.2);
-    background:rgba(15,27,60,0.6);
-    color:#d0d8f0;
-  }
-  .preview tr:hover td{ background:rgba(47,90,160,0.25); }
-
-  .preview img{
+  .blog-item .bexcerpt{
     display:block;
-    max-width:100%;
-    height:auto;
-    border-radius:8px;
-    margin:8px 0 12px;
+    margin-top:6px;font-size:13px;color:var(--ink-soft);line-height:1.6;
   }
-  .preview code{
-    white-space:pre-wrap;
-    word-break:break-word;
+  .blog-item .bcat{
+    flex:none;font-family:var(--font-pixel);font-size:12px;color:var(--ink-soft);
   }
-  
-  /* Enhanced syntax highlighting styles to work with Highlight.js */
-  .hljs {
-    display: block;
-    overflow-x: auto;
-    padding: 0;
-    color: #e8f0ff;
-    background: transparent;
-    border-radius: 0;
-    font-size:13px;
-    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
-    line-height: 1.7;
-    letter-spacing: 0;
-  }
+  .blog-empty{color:var(--ink-soft);font-family:var(--font-pixel);font-size:13px;padding:10px;}
 
-  pre .hljs {
-    padding: 0;
-  }
-  
-  /* Override some default Highlight.js styles to match your theme */
-  .hljs-comment,
-  .hljs-quote {
-    color: #a0b0c0;
-    font-style: italic;
-  }
-  
-  .hljs-keyword,
-  .hljs-selector-tag,
-  .hljs-meta-keyword,
-  .hljs-doctag,
-  .hljs-section {
-    color: #ff79c6;
-  }
-  
-  .hljs-attribute,
-  .hljs-name,
-  .hljs-regexp,
-  .hljs-link,
-  .hljs-type,
-  .hljs-selector-id,
-  .hljs-selector-class,
-  .hljs-number {
-    color: #bd93f9;
-  }
-  
-  .hljs-string,
-  .hljs-meta,
-  .hljs-built_in,
-  .hljs-builtin-name,
-  .hljs-literal,
-  .hljs-type,
-  .hljs-params,
-  .hljs-deletion {
-    color: #50fa7b;
-  }
-  
-  .hljs-title,
-  .hljs-section,
-  .hljs-function {
-    color: #f1fa8c;
-  }
-  
-  .hljs-symbol,
-  .hljs-bullet,
-  .hljs-addition {
-    color: #f1fa8c;
-  }
-  
-  .hljs-meta-string {
-    color: #8be9fd;
-  }
-  
-  .hljs-emphasis {
-    font-style: italic;
-  }
-  
-  .hljs-strong {
-    font-weight: bold;
-  }
-
-  /* 卡片（缩略）样式：外层深蓝框，内层浅蓝为封面占位。尺寸改小 */
-  .card-list{
-    display:grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap:14px;
-    width:100%;
-  }
-  .card-frame{
-    background: var(--card-dark);
-    border-radius:10px;
-    padding:10px;
-    min-height:100px;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.55);
-    cursor:pointer;
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-start;
-    transition:transform .18s;
-    color: #eaf3ff;
-  }
-  .card-frame:hover{ transform: translateY(-6px); }
-  .card-inner{
-    height:60px;               /* 更小封面以缩短卡片 */
-    border-radius:6px;
-    background: var(--card-inner);
-    background-size:cover;
-    background-position:center;
-    margin-bottom:10px;
-  }
-  .card-meta .title{ font-size:15px; font-weight:700; margin-bottom:6px; color:#eaf3ff; }
-  .card-meta .excerpt{ font-size:13px; color: rgba(234,243,255,0.92); opacity:0.95; line-height:1.35; }
-
-
-
-  /* small helpers */
-  .muted{ color:#9fb0e9; font-size:12px; }
-  .center{ display:flex; justify-content:center; align-items:center; }
   @media (max-width:980px){
-    .container{ flex-direction:column; align-items:center; padding:20px; }
-    .left{ width:100%; order:2; margin-right:0; transform:none; }
-    .right{ width:100%; order:1; }
-    .card-list{ grid-template-columns: repeat(1, 1fr); width:100%; }
-    .content-grid{ flex-direction:column; gap:16px; }
-    .preview{ max-height:none; }
+    .screen-intro{flex-direction:column;gap:48px;padding:64px 22px 96px;}
+    .intro-left{width:100%;}
+    .motto{flex-direction:column;align-items:flex-start;gap:28px;padding:0 6vw;}
+    .motto .zh-col{text-align:left;}
+    .motto .en{font-size:21px;}
+    .motto .zh{font-size:19px;letter-spacing:4px;}
+    .cv-line{flex-direction:column;gap:4px;}
   }
 </style>
 </head>
 <body>
-<div class="container">
-  <!-- 左侧 -->
-  <div class="left">
-    <div class="lyric">
-      <div class="jp" id="lyric-line">もう振りきったら目を開けて進んで</div>
-      <div class="cn" id="lyric-sub">如若回头 睁眼前进。</div>
+
+<!-- 第一屏：横屏头像低透明度背景 + 座右铭 -->
+<div class="screen-hero" id="hero">
+  <div class="motto">
+    <div class="col en-col">
+      <div class="en">Demanding but definitely doable,</div>
+      <div class="en">socially responsible and educational,</div>
+      <div class="en">knowledge has focus, application has no limit.</div>
     </div>
-
-    <div class="record-wrap" title="唱片（自动旋转）">
-      <div id="record" aria-hidden="true">
-      </div>
-    </div>
-
-    <!-- 个人简介：已根据你提供的内容修复格式 -->
-    <div class="profile">
-      <h3>Luo Yin</h3>
-      <p>香港中文大学（深圳） — CSE大三在读</p>
-      <p class="muted">2025 腾讯全国开悟智能体决策赛道第五名</p>
-      <p class="muted">2025 阿里Qwen3-Coder挑战赛在2100支队伍中脱颖获最佳人气奖</p>
-
-      <p style="margin-top:10px; font-size:13px; color:#cbd3ff;">
-        此网站主要用于记录项目博客、科研记录以及一些
-      </p>
-      <p style="margin-top:6px; font-size:13px; color:#cbd3ff;">
-        “非常困难但绝对可行
-      </p>
-      <p style="margin-top:6px; font-size:13px; color:#cbd3ff;">
-        服务社会也具有教育意义
-      </p>
-      <p style="margin-top:6px; font-size:13px; color:#cbd3ff;">
-        知识有重点但应用无极限”
-      </p>
-      <p style="margin-top:6px; font-size:13px; color:#cbd3ff;">
-        的东西。
-      </p>
-      <p style="margin-top:6px; font-size:13px; color:#cbd3ff;">
-        大道晦兮非我欲兮 烂草起新居
-      </p>
+    <div class="col zh-col">
+      <div class="zh">非常困难但绝对可行</div>
+      <div class="zh">服务社会也具有教育意义</div>
+      <div class="zh">知识有重点 应用无极限</div>
     </div>
   </div>
-
-  <!-- 右侧 -->
-  <div class="right">
-    <div class="nav" role="tablist" aria-label="栏目导航">
-      <div class="pill active" data-cat="projects">项目</div>
-      <div class="pill" data-cat="contests">比赛</div>
-      <div class="pill" data-cat="research">科研</div>
-      <div class="pill" data-cat="internships">实习</div>
-      <div class="pill" data-cat="other">其他</div>
-    </div>
-
-    <div class="content-grid">
-      <div class="list-view" id="listView">
-        <div class="card-list" id="cardList"></div>
-      </div>
-      <section class="preview-view" id="previewWrap" aria-label="文章预览">
-        <header>
-          <button type="button" class="back-btn" id="backBtn">← 返回列表</button>
-        </header>
-        <article class="preview" id="preview"></article>
-      </section>
-    </div>
-  </div>
+  <div class="scroll-hint" id="scrollHint">&#9660; scroll &#9660;</div>
 </div>
 
+<!-- 第二屏：圆头像 + 联系方式 / 英文自我介绍 -->
+<section class="screen-intro" id="intro">
+  <div class="intro-left">
+    <img class="avatar-circle" src="./assets/media/background/侧边背景.png" alt="avatar" />
+    <div class="contact">
+      <span class="email">123090404@link.cuhk.edu.cn</span>
+      <a class="pixel" href="https://openreview.net/profile?id=%7ELuoyin1" target="_blank" rel="noopener">OpenReview &#8599;</a>
+    </div>
+    <img class="avatar-circle" src="./assets/media/background/猫.jpg" alt="cat" />
+    <span class="cat-caption pixel">My cat: 大鼠</span>
+  </div>
+  <div class="intro-en" id="introEn">
+    <div class="status">loading...</div>
+  </div>
+</section>
+
+<!-- 第三屏：CV -->
+<section class="screen-cv" id="cv">
+  <div class="cv-wrap">
+    <div class="cv-block">
+      <h4 class="cv-title">INTERNSHIP EXPERIENCE</h4>
+      <div class="cv-entry">
+        <div class="cv-line"><span class="org">Qwen AI Data Department, Alibaba DAMO Academy</span><span class="when pixel">May 2026 – Oct 2026</span></div>
+        <div class="role">Research Intern, LLM Post-Training / Reinforcement Learning</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-line"><span class="org">WEEPLE</span><span class="when pixel">Summer 2025</span></div>
+        <div class="role">Algorithm Intern, Data Asset Business</div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h4 class="cv-title">PUBLICATIONS</h4>
+      <div class="cv-entry">
+        <div class="pub"><span class="tag pixel">[P1]</span>Minimum-Change GRPO: Learning from Failed Rollouts. <span class="note">Co-first author. Working paper.</span></div>
+      </div>
+      <div class="cv-entry">
+        <div class="pub"><span class="tag pixel">[P2]</span>My Fault: Self-Diagnosis as Credit Assignment in Self-Evolving Agentic Reinforcement Learning. <a href="https://arxiv.org/abs/2610.01161" target="_blank" rel="noopener">arXiv:2610.01161</a>. <span class="note">Under review at ICLR 2027.</span></div>
+      </div>
+      <div class="cv-entry">
+        <div class="pub"><span class="tag pixel">[P3]</span>Do Process Reward Models Fail to Detect Errors, or Fail to Decide? A Controlled Study of Operating Points. <span class="note">Under review at ICLR 2027.</span></div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h4 class="cv-title">COMPETITIONS</h4>
+      <div class="cv-entry">
+        <div class="cv-line"><span class="org">Tencent Kaiwu AI Global Open Competition, Intelligent Traffic Signal Track</span><span class="when pixel">Aug 2025 – Nov 2025</span></div>
+        <div class="role">5th Place</div>
+        <ul class="sub"><li>Designed a rule-based adaptive traffic-signal control algorithm.</li></ul>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-line"><span class="org">Alibaba Qwen3-Coder Challenge</span><span class="when pixel">Sept 2026 – Oct 2026</span></div>
+        <div class="role">Most Popular Project Award (out of 2,100 teams)</div>
+        <ul class="sub"><li>Designed an ADHD-friendly AI task-planning app.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 第四屏：BLOG -->
+<section class="screen-blog" id="blog">
+  <div class="blog-wrap">
+    <h4 class="cv-title">BLOG</h4>
+    <div class="blog-tabs" id="blogTabs">
+      <span class="btab active" data-group="notes">读书笔记</span>
+      <span class="btab" data-group="works">比赛项目</span>
+      <span class="btab" data-group="intern">Internship</span>
+    </div>
+    <div id="blogList"><div class="blog-empty">loading...</div></div>
+  </div>
+</section>
+
 <script>
-/* 仅保留必要的数据与逻辑（歌词、缩略卡） */
-const lyricsUrl = './assets/data/lyrics.json';
-let lyricList = [];
-let lyricIndex = 0;
-let lyricTimer = null;
-const lyricDuration = 4000;
+/* ============ 滚动提示 ============ */
+document.getElementById('scrollHint').addEventListener('click', ()=>{
+  document.getElementById('intro').scrollIntoView({ behavior:'smooth' });
+});
 
-const fallbackLyric = [{ ja:'もう振りきったら目を開けて進んで，', zh:'如若回头 睁眼前进，' }];
-
-// 从 index.json 动态读取文章清单
-const mdIndexUrl = './assets/articles/index.json';
-let mdIndex = [];
-let mdIdToPath = {};
-async function loadMdIndex(){
-  const r = await fetch(mdIndexUrl, { cache:'no-cache' });
-  if(!r.ok) throw new Error('加载目录失败');
-  const arr = await r.json();
-  mdIndex = Array.isArray(arr) ? arr : [];
-  mdIdToPath = {};
-  mdIndex.forEach(it=>{ if(it && it.id && it.path) mdIdToPath[it.id] = it.path; });
-}
-
-// Configure Marked to use Highlight.js for syntax highlighting
-if (window.marked) {
-  const renderer = new marked.Renderer();
-  const originalCode = renderer.code;
-  renderer.code = function(code, infoString, escaped) {
-    // Use Highlight.js to highlight code if available
-    if (window.hljs) {
-      const lang = infoString ? infoString.split(/\s+/)[0] : '';
-      if (lang && hljs.getLanguage(lang)) {
-        try {
-          const highlighted = hljs.highlight(code, { language: lang }).value;
-          return `<pre><code class="hljs ${lang}">${highlighted}</code></pre>`;
-        } catch (e) {
-          console.warn('Highlight.js error:', e);
-        }
-      }
-      // If no language or highlighting failed, still apply hljs class for styling
-      return `<pre><code class="hljs">${this.options.highlight ? this.options.highlight(code, lang) : escapeHtml(code)}</code></pre>`;
-    }
-    // Fallback to original behavior if Highlight.js is not loaded
-    return originalCode.call(this, code, infoString, escaped);
-  };
-
-  // Set the custom renderer, enable GFM tables
-  marked.use({
-    renderer: renderer,
-    gfm: true,
-    breaks: false,
-  });
-}
-
-/* 左侧歌词（只显示日文+中文） */
-const lyricLine = document.getElementById('lyric-line');
-const lyricSub = document.getElementById('lyric-sub');
-
-function renderLyric(idx){
-  const list = lyricList.length ? lyricList : fallbackLyric;
-  const item = list[idx % list.length];
-  lyricLine.textContent = item?.ja || '';
-  lyricSub.textContent = item?.zh || '';
-}
-
-function startLyricRotation(){
-  if(lyricTimer) clearInterval(lyricTimer);
-  lyricTimer = setInterval(()=>{
-    if(!lyricList.length) return;
-    lyricIndex = (lyricIndex + 1) % lyricList.length;
-    renderLyric(lyricIndex);
-  }, lyricDuration);
-}
-
-async function initLyrics(){
-  try{
-    const res = await fetch(lyricsUrl, { cache:'no-cache' });
-    if(!res.ok) throw new Error('歌词加载失败');
-    const data = await res.json();
-    if(Array.isArray(data) && data.length){
-      lyricList = data;
-    }else{
-      lyricList = fallbackLyric;
-    }
-  }catch(err){
-    console.warn('歌词加载失败，使用默认文案。', err);
-    lyricList = fallbackLyric;
-  }
-  lyricIndex = 0;
-  renderLyric(lyricIndex);
-  startLyricRotation();
-}
-
-initLyrics();
-
-/* 唱片自动慢速旋转 */
-const record = document.getElementById('record');
-function startSpin(){ record.classList.add('spin'); }
-startSpin();
-
-/* 右侧：动态渲染卡片与 Markdown 视图 */
-const pills = document.querySelectorAll('.nav .pill');
-const cardList = document.getElementById('cardList');
-const listView = document.getElementById('listView');
-const previewWrap = document.getElementById('previewWrap');
-const preview = document.getElementById('preview');
-const backBtn = document.getElementById('backBtn');
-
-let currentCategory = 'projects';
-let currentArticleId = null;
-let isPreviewVisible = false;
+/* ============ 英文介绍：直接读取 md 的 English 段 ============ */
+const BIO_MD_URL = './assets/articles/个人主页_中英文自我介绍.md';
+const introEn = document.getElementById('introEn');
 
 function escapeHtml(str){
   if(!str) return '';
   return String(str).replace(/[&<>"']/g, s=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
 }
 
-function showListView(){
-  if(!listView || !previewWrap) return;
-  isPreviewVisible = false;
-  currentArticleId = null;
-  listView.style.display = 'block';
-  previewWrap.classList.remove('active');
-  preview.innerHTML = '';
+/* 极简 markdown：**bold** 转 <strong>，其余转义 */
+function inlineMd(text){
+  return escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 }
 
-function showPreviewView(){
-  if(!listView || !previewWrap) return;
-  isPreviewVisible = true;
-  listView.style.display = 'none';
-  previewWrap.classList.add('active');
-}
-
-function setActivePill(cat, options = {}){
-  const { updateHistory = true } = options;
-  currentCategory = cat;
-  pills.forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
-  renderCards(cat);
-  if(updateHistory){
-    const url = new URL(window.location.href);
-    url.searchParams.set('cat', cat);
-    url.searchParams.delete('article');
-    history.pushState({ category: cat }, '', url);
-  }
-}
-
-function renderCards(cat){
-  cardList.innerHTML = '';
-  const list = mdIndex.filter(it => it.category === cat);
-  if(list.length === 0){
-    cardList.innerHTML = `<div style="color:#cfe0ff;padding:8px;">此栏目暂无文章</div>`;
-    return;
-  }
-  list.forEach(item=>{
-    const frame = document.createElement('div');
-    frame.className = 'card-frame';
-    frame.tabIndex = 0;
-
-    const inner = document.createElement('div');
-    inner.className = 'card-inner';
-    const coverPath = item.cover || './assets/media/images/rolling.png';
-    inner.style.backgroundImage = `url('${coverPath}')`;
-
-    const meta = document.createElement('div');
-    meta.className = 'card-meta';
-    const title = item.title || item.id;
-    const excerpt = item.excerpt || '';
-    meta.innerHTML = `<div class="title">${escapeHtml(title)}</div>
-                      <div class="excerpt">${escapeHtml(excerpt)}</div>`;
-
-    frame.appendChild(inner);
-    frame.appendChild(meta);
-
-    frame.addEventListener('click', ()=> openArticle(item.id));
-
-    cardList.appendChild(frame);
-  });
-}
-
-// GitHub 仓库基础路径
-const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/articles';
-const GITHUB_IMAGE_BASE = 'https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images';
-
-async function loadMarkdownById(id){
-  const localPath = mdIdToPath[id];
-  if(!localPath){
-    preview.innerHTML = `<div style="color:#cfe0ff;">此文章暂无 Markdown 文档。</div>`;
-    return;
-  }
-  // 将本地路径 ./assets/articles/xxx.md 转换为 GitHub 远程路径
-  const filename = localPath.replace('./assets/articles/', '');
-  const remoteUrl = `${GITHUB_RAW_BASE}/${filename}`;
-
-  preview.innerHTML = `<div style="color:#cfe0ff;">正在载入...</div>`;
+async function loadBio(){
   try{
-    const r = await fetch(remoteUrl, { cache:'no-cache' });
-    if(!r.ok) throw new Error('无法读取文档');
-    const md = await r.text();
-    const html = window.marked ? window.marked.parse(md) : md;
-    // 替换图片路径：把 ./assets/media/images/xxx 替换为 GitHub 远程路径
-    const processedHtml = html.replace(
-      /\.\/assets\/media\/images\/([^"'\)]+)/g,
-      `${GITHUB_IMAGE_BASE}/$1`
-    );
-    preview.innerHTML = processedHtml;
-    preview.scrollTop = 0;
-
-    // If Highlight.js is available, highlight any unhighlighted code blocks
-    if (window.hljs) {
-      preview.querySelectorAll('pre code').forEach(block => {
-        if (!block.classList.contains('hljs')) {
-          hljs.highlightElement(block);
-        }
-      });
-    }
-
-    // Render LaTeX formulas with KaTeX
-    if (window.renderMathInElement) {
-      renderMathInElement(preview, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false },
-          { left: '\\[', right: '\\]', display: true },
-          { left: '\\(', right: '\\)', display: false },
-        ],
-        throwOnError: false,
-      });
-    }
+    const r = await fetch(BIO_MD_URL, { cache:'no-cache' });
+    if(!r.ok) throw new Error('无法读取自我介绍');
+    const txt = await r.text();
+    const eng = txt.split('## English')[1] || '';
+    const paras = eng.trim().split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+    if(!paras.length) throw new Error('English 段为空');
+    introEn.innerHTML = paras.map(p => {
+      // 纯中文行（如结尾诗句）单独样式
+      const cls = /[A-Za-z]/.test(p) ? '' : ' class="zh-line"';
+      return `<p${cls}>${inlineMd(p)}</p>`;
+    }).join('');
   }catch(err){
-    preview.innerHTML = `<div style="color:#f78;">文档加载失败</div>`;
+    introEn.innerHTML = `<div class="status">自我介绍加载失败</div>`;
   }
 }
+loadBio();
 
-function openArticle(id, options = {}){
-  const { pushState = true } = options;
-  const item = mdIndex.find(it => it.id === id);
-  if(!item){
-    preview.innerHTML = `<div style="color:#f78;">未找到该文章。</div>`;
-    showPreviewView();
+/* ============ BLOG 列表：读 index.json，按模块筛选，点击跳独立阅读页 ============ */
+const CAT_LABEL = { projects:'项目', contests:'比赛', research:'科研', internships:'实习', other:'其他', notes:'读书笔记' };
+const BLOG_GROUPS = {
+  notes: ['research','notes','other'],
+  works: ['projects','contests'],
+  intern: ['internships'],
+};
+let blogAll = [];
+let blogGroup = 'notes';
+
+function renderBlogList(){
+  const listEl = document.getElementById('blogList');
+  const cats = BLOG_GROUPS[blogGroup] || [];
+  const list = blogAll.filter(it => cats.includes(it.category));
+  if(!list.length){
+    listEl.innerHTML = `<div class="blog-empty">这个模块暂时还没有文章</div>`;
     return;
   }
-  if(item.category && item.category !== currentCategory){
-    setActivePill(item.category, { updateHistory: false });
-  }
-  currentArticleId = id;
-  showPreviewView();
-  loadMarkdownById(id);
-  if(pushState){
-    const url = new URL(window.location.href);
-    url.searchParams.set('cat', currentCategory);
-    url.searchParams.set('article', id);
-    history.pushState({ category: currentCategory, articleId: id }, '', url);
-  }
+  listEl.innerHTML = list.map(it => `
+    <a class="blog-item" href="article.html?article=${encodeURIComponent(it.id)}">
+      <span class="bmain">
+        <span class="btitle">${escapeHtml(it.title || it.id)}</span>
+        <span class="bexcerpt">${escapeHtml(it.excerpt || '')}</span>
+      </span>
+      <span class="bcat">${escapeHtml(CAT_LABEL[it.category] || it.category || '')}</span>
+    </a>`).join('');
 }
 
-function handleNavigationFromLocation(){
-  const params = new URLSearchParams(window.location.search);
-  const cat = params.get('cat') || 'projects';
-  const articleId = params.get('article');
-  setActivePill(cat, { updateHistory: false });
-  if(articleId){
-    openArticle(articleId, { pushState: false });
-  }else{
-    showListView();
-  }
-}
-
-pills.forEach(p=> p.addEventListener('click', ()=>{
-  const cat = p.dataset.cat;
-  if(cat === currentCategory && !isPreviewVisible) return;
-  setActivePill(cat, { updateHistory: false });
-  showListView();
-  const url = new URL(window.location.href);
-  url.searchParams.set('cat', cat);
-  url.searchParams.delete('article');
-  history.pushState({ category: cat }, '', url);
-}));
-
-if(backBtn){
-  backBtn.addEventListener('click', ()=> history.back());
-}
-
-window.addEventListener('popstate', ()=> handleNavigationFromLocation());
-
-// 初始化顺序：加载索引 -> 根据 URL 状态渲染
-(async function initArticles(){
+async function loadBlog(){
   try{
-    await loadMdIndex();
-  }catch(e){
-    console.warn('Markdown 目录加载失败：', e);
+    const r = await fetch('./assets/articles/index.json', { cache:'no-cache' });
+    if(!r.ok) throw new Error('无法读取目录');
+    const arr = await r.json();
+    blogAll = Array.isArray(arr) ? arr : [];
+    renderBlogList();
+  }catch(err){
+    document.getElementById('blogList').innerHTML = `<div class="blog-empty">博客列表加载失败</div>`;
   }
-  handleNavigationFromLocation();
-  const params = new URLSearchParams(window.location.search);
-  const initCat = params.get('cat') || currentCategory;
-  const initArticle = params.get('article') || null;
-  const url = new URL(window.location.href);
-  url.searchParams.set('cat', initCat);
-  if(initArticle) url.searchParams.set('article', initArticle);
-  else url.searchParams.delete('article');
-  history.replaceState({ category: initCat, articleId: initArticle }, '', url);
-})();
-console.info('页面已更新：卡片视图与 Markdown 视图切换统一于中央区域。');
+}
+
+document.getElementById('blogTabs').addEventListener('click', e=>{
+  const t = e.target.closest('.btab');
+  if(!t || !BLOG_GROUPS[t.dataset.group]) return;
+  blogGroup = t.dataset.group;
+  document.querySelectorAll('#blogTabs .btab').forEach(b => b.classList.toggle('active', b === t));
+  renderBlogList();
+});
+loadBlog();
 </script>
 <!-- p5.js 背景动画：水母 -->
 <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js" defer></script>
 <script src="./assets/js/p5-jellyfish/sketch.js" defer></script>
-<!-- 音乐自动播放（失败则首个手势启动） -->
-<script src="./assets/js/audio/autoPlay.js" defer></script>
-<!-- Markdown 渲染（marked） -->
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
-<!-- Syntax highlighting (highlight.js) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
-<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js" defer></script>
-<!-- KaTeX for LaTeX math rendering -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 </body>
 </html>
