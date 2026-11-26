@@ -30,6 +30,94 @@
     "path": "./assets/articles/i1.md",
     "excerpt": "实现多向量混合搜索，解决历史对话上下文过长问题",
     "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/Pasted image 20260331221449.png"
+  },
+  {
+    "id": "n1",
+    "title": "T³：信念偏差如何影响信用分配",
+    "category": "notes",
+    "path": "./assets/articles/notes/n1.md",
+    "excerpt": "T³ 把长程任务的失败归因到信念陷阱：理论说明无效尾部如何拖累早期探索，并用可观测的进展代理决定截断位置。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n1_cover.png"
+  },
+  {
+    "id": "n2",
+    "title": "多智能体辩论：讨论为什么有时不如独立判断",
+    "category": "notes",
+    "path": "./assets/articles/notes/n2.md",
+    "excerpt": "从条件互信息看多智能体辩论：说服式和共识式协议为何可能损害判断，协作式 ColMAD 如何把目标转向信息增益。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n2_cover.png"
+  },
+  {
+    "id": "n3",
+    "title": "ExeVRM：从执行视频中判断智能体是否完成任务",
+    "category": "notes",
+    "path": "./assets/articles/notes/n3.md",
+    "excerpt": "ExeVRM 用执行视频加对抗式指令翻译构造难负样本，并结合时空 token 剪枝判断计算机使用智能体是否完成任务。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n3_cover.png"
+  },
+  {
+    "id": "n4",
+    "title": "ReuseRL：用结构可压缩性鼓励技能复用",
+    "category": "notes",
+    "path": "./assets/articles/notes/n4.md",
+    "excerpt": "ReuseRL 用最小描述长度给成功轨迹加结构偏好：能由少量可复用技能组合起来的解法更值得奖励。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n4_cover.png"
+  },
+  {
+    "id": "n5",
+    "title": "RICOL：将回顾式语言反馈转化为优势信号",
+    "category": "notes",
+    "path": "./assets/articles/notes/n5.md",
+    "excerpt": "RICOL 把回顾式语言反馈转成优势信号：用有无反馈时的对数概率比估计优势，再用优势加权回归更新策略。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n5_cover.png"
+  },
+  {
+    "id": "n6",
+    "title": "ASPO：重要性采样比率如何改变 token 的更新权重",
+    "category": "notes",
+    "path": "./assets/articles/notes/n6.md",
+    "excerpt": "ASPO 从信用分配的角度重看重要性采样比率，对正优势 token 反转权重，并解释停止梯度写法的必要性。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n6_cover.png"
+  },
+  {
+    "id": "n7",
+    "title": "RM-R1：把奖励判断作为推理任务",
+    "category": "notes",
+    "path": "./assets/articles/notes/n7.md",
+    "excerpt": "RM-R1 把奖励判断当作推理任务：先构造准则或自行求解，再比较候选回答，用蒸馏加强化训练评价能力。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n7_cover.png"
+  },
+  {
+    "id": "n8",
+    "title": "Veri-R1：让正确结论建立在正确证据上",
+    "category": "notes",
+    "path": "./assets/articles/notes/n8.md",
+    "excerpt": "Veri-R1 给正确标签加上证据有效性权重，用证据交并比和黄金证据覆盖率抑制猜对标签的捷径。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n8_cover.png"
+  },
+  {
+    "id": "n9",
+    "title": "Agent-RRM：文本批评与标量奖励如何配合",
+    "category": "notes",
+    "path": "./assets/articles/notes/n9.md",
+    "excerpt": "Agent-RRM 同时输出推理、文本批评与整体分数，比较免训练改写、过程分奖励与批评采样三种用量。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n9_cover.png"
+  },
+  {
+    "id": "n10",
+    "title": "DeepSearch-Evolve：让环境为自蒸馏提供依据",
+    "category": "notes",
+    "path": "./assets/articles/notes/n10.md",
+    "excerpt": "DeepSearch-Evolve 用可复现的检索环境、进度脚手架与拒绝采样，让同一轮模型迭代自蒸馏出搜索能力。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n10_cover.png"
+  },
+  {
+    "id": "n11",
+    "title": "AlphaGRPO：用分解式奖励训练多模态自反思",
+    "category": "notes",
+    "path": "./assets/articles/notes/n11.md",
+    "excerpt": "AlphaGRPO 把生成请求拆成可验证的原子问题，用分解式奖励与统一 GRPO 训练多模态模型的自反思修正。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n11_cover.png"
   }
 ]
 

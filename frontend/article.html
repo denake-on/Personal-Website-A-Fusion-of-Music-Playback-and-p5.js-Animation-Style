@@ -139,6 +139,24 @@ function escapeHtml(str){
   return String(str).replace(/[&<>"']/g, s=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
 }
 
+/* marked 解析前保护公式：避免 $$/$/\[\]/\(\) 内部的 _ * 等被 markdown 语法吃掉 */
+function protectMath(md){
+  const store = [];
+  const fences = [];
+  const take = m => { store.push(m); return `\u0002M${store.length - 1}\u0002`; };
+  // 先挖掉围栏代码块，防止代码里的 $ 被误伤
+  let src = md.replace(/```[\s\S]*?```/g, m => { fences.push(m); return `\u0001F${fences.length - 1}\u0001`; });
+  src = src.replace(/\$\$[\s\S]+?\$\$/g, take);          // 块级 $$...$$（含 $$ 单独成行）
+  src = src.replace(/\\\[[\s\S]+?\\\]/g, take);           // \[...\]
+  src = src.replace(/\\\([\s\S]+?\\\)/g, take);           // \(...\)
+  src = src.replace(/\$[^\$\n]+?\$/g, take);              // 行内 $...$
+  src = src.replace(/\u0001F(\d+)\u0001/g, (m, i) => fences[+i]);
+  return { src, store };
+}
+function restoreMath(html, store){
+  return html.replace(/\u0002M(\d+)\u0002/g, (m, i) => escapeHtml(store[+i]));
+}
+
 /* marked + highlight.js 配置（等 CDN 就绪后再装） */
 let markedReady = false;
 function ensureMarkedSetup(){
@@ -198,11 +216,12 @@ function ensureMarkedSetup(){
     if(!r.ok) throw new Error('无法读取文档');
     const md = await r.text();
     ensureMarkedSetup();
-    const html = window.marked ? window.marked.parse(md) : md;
-    const processedHtml = html.replace(
+    const { src, store } = protectMath(md);
+    const html = window.marked ? window.marked.parse(src) : src;
+    const processedHtml = restoreMath(html.replace(
       /\.\/assets\/media\/images\/([^"'\)]+)/g,
       `${GITHUB_IMAGE_BASE}/$1`
-    );
+    ), store);
     preview.innerHTML = processedHtml;
 
     if(window.hljs){

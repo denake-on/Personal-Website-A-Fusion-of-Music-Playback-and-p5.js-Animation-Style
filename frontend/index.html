@@ -347,10 +347,22 @@ const BLOG_GROUPS = {
 let blogAll = [];
 let blogGroup = 'notes';
 
+// id 末尾数字（n1/n10 → 1/10），用于升序排序
+function idNum(id){
+  const n = parseInt(String(id).replace(/\D/g, ''), 10);
+  return isNaN(n) ? Number.MAX_SAFE_INTEGER : n;
+}
+
 function renderBlogList(){
   const listEl = document.getElementById('blogList');
   const cats = BLOG_GROUPS[blogGroup] || [];
   const list = blogAll.filter(it => cats.includes(it.category));
+  // notes 条目排在最前，同组内按 id 数字升序
+  list.sort((a, b) => {
+    const pa = a.category === 'notes' ? 0 : 1;
+    const pb = b.category === 'notes' ? 0 : 1;
+    return pa - pb || idNum(a.id) - idNum(b.id) || a.id.localeCompare(b.id);
+  });
   if(!list.length){
     listEl.innerHTML = `<div class="blog-empty">这个模块暂时还没有文章</div>`;
     return;
