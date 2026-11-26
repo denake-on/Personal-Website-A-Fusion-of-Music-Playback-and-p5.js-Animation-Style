@@ -118,6 +118,14 @@
     "path": "./assets/articles/notes/n11.md",
     "excerpt": "AlphaGRPO 把生成请求拆成可验证的原子问题，用分解式奖励与统一 GRPO 训练多模态模型的自反思修正。",
     "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/n11_cover.png"
+  },
+  {
+    "id": "w1",
+    "title": "Minimum Change：只在必要 token 上注入新知识",
+    "category": "papers",
+    "path": "./assets/articles/papers/w1.md",
+    "excerpt": "把整句模仿换成 token 级掩码损失：只对 editor 改过的 token 用 CE， 其余沿用原 loss，并把该范式推广到知识编辑、GRPO 与 OPD。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/w1_cover.png"
   }
 ]
 
