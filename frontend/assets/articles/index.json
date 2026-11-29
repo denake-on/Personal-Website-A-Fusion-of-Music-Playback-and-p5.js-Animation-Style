@@ -126,6 +126,14 @@
     "path": "./assets/articles/papers/w1.md",
     "excerpt": "把整句模仿换成 token 级掩码损失：只对 editor 改过的 token 用 CE， 其余沿用原 loss，并把该范式推广到知识编辑、GRPO 与 OPD。",
     "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/w1_cover.png"
+  },
+  {
+    "id": "e1",
+    "title": "ARM：面向长程操作的优势奖励建模",
+    "category": "embodied",
+    "path": "./assets/articles/embodied/e1.md",
+    "excerpt": "ARM 用前进／倒退／停滞三态标注重建任务进度，把动作块的进度增益转成权重，对 VLA 的模仿学习做样本加权。",
+    "cover": "https://raw.githubusercontent.com/denake-on/article-for-personal-website/main/images/e1_cover.png"
   }
 ]
 
