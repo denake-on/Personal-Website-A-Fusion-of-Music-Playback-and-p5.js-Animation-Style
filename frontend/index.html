@@ -294,6 +294,7 @@
       <span class="btab" data-group="works">比赛项目</span>
       <span class="btab" data-group="intern">Internship</span>
       <span class="btab" data-group="papers">Working Paper</span>
+      <span class="btab" data-group="embodied">具身笔记</span>
     </div>
     <div id="blogList"><div class="blog-empty">loading...</div></div>
   </div>
@@ -339,12 +340,13 @@ async function loadBio(){
 loadBio();
 
 /* ============ BLOG 列表：读 index.json，按模块筛选，点击跳独立阅读页 ============ */
-const CAT_LABEL = { projects:'项目', contests:'比赛', research:'科研', internships:'实习', other:'其他', notes:'读书笔记', papers:'Working Paper' };
+const CAT_LABEL = { projects:'项目', contests:'比赛', research:'科研', internships:'实习', other:'其他', notes:'读书笔记', papers:'Working Paper', embodied:'具身笔记' };
 const BLOG_GROUPS = {
   notes: ['research','notes','other'],
   works: ['projects','contests'],
   intern: ['internships'],
   papers: ['papers'],
+  embodied: ['embodied'],
 };
 let blogAll = [];
 let blogGroup = 'notes';
