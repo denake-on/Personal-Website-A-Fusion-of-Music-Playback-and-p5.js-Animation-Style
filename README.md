@@ -1,5 +1,5 @@
 # 静态可复刻的个人网站
-作品演示网址：https://lys-ten.vercel.app/
+作品演示网址（需使用VPN）：https://lys-ten.vercel.app/
 
 
 一个基于纯前端（HTML + CSS + JavaScript）的个人主页示例，用于展示项目、文章以及动态水母背景和歌词轮播等效果。
